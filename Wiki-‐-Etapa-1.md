@@ -191,4 +191,54 @@ La verdadera ventaja para UNFPA radica en la capacidad del modelo para destilar 
    - Tipo de actor: Proveedores/Beneficiados
    - Beneficio: Colaboración en proyectos basados en datos y acceso a insights derivados del modelo.
    - Riesgo: Interpretación errónea de los datos clasificados que podría afectar sus iniciativas.
+4. **Rol dentro de la organización:** Ciudadanía en general
+   - Tipo de actor: Beneficiarios finales
+   - Beneficio: Políticas y proyectos mejor informados que aborden directamente las preocupaciones y necesidades relacionadas con los ODS 6, 7 y 16.
+   - Riesgo: Desinformación o malentendidos si el modelo clasifica incorrectamente los textos.
+
+5. **Rol dentro de la organización:** Entidades Financieras y Donantes
+   - Tipo de actor: Financiadores
+   - Beneficio: Inversión en proyectos basados en datos con potencial de alto impacto en los ODS.
+   - Riesgo: Inversión en proyectos que no aborden adecuadamente los ODS debido a clasificaciones erróneas.
+
+## Roles y Tareas
+
+1. **David Santiago Ortiz Almanza - Líder de Proyecto:**
+   - **Tareas:** Coordinación general del proyecto, establecimiento de cronogramas, organización de reuniones y supervisión de las entregas. Además, fue el encargado de mediar en las decisiones y resolver conflictos.
+   - **Tiempo dedicado:** 30 horas.
+   - **Algoritmo trabajado:** Regresión logística y redes neuronales para análisis en textos.
+   - **Retos:** Mantener al equipo alineado y motivado, así como garantizar que los plazos se cumplieran.
+   - **Soluciones:** Implementación de herramientas de gestión de proyectos como Trello y sesiones de brainstorming para mantener la creatividad y el compromiso del equipo.
+
+2. **David Santiago Vargas Prada - Líder de Negocio:**
+   - **Tareas:** Definición de objetivos estratégicos, identificación de stakeholders clave y asegurar que el proyecto cumpla con las expectativas del negocio. También fue el enlace con expertos externos (s.garciap2).
+   - **Tiempo dedicado:** 30 horas.
+   - **Algoritmo trabajado:** Naive Bayes Model y SVM para clasificación de textos según su relevancia para los ODS.
+   - **Retos:** Asegurar que el modelo se alinee con las necesidades reales del negocio y que los resultados sean comunicables y comprensibles para los stakeholders.
+   - **Soluciones:** Organización de talleres con stakeholders y sesiones de feedback con el equipo técnico.
+
+3. **Juan Esteban Cuellar Argotty - Líder de Datos y Analítica:**
+   - **Tareas:** Curación y preparación de los datos, implementación de algoritmos y validación de los modelos. Supervisó la calidad del análisis y la interpretación de los resultados.
+   - **Tiempo dedicado:** 30 horas.
+   - **Algoritmo trabajado:** Random Forest para clasificación de textos e identificación de características clave en los textos relacionados con los ODS.
+   - **Retos:** Lidiar con datos no estructurados y garantizar la integridad y calidad de los mismos.
+   - **Soluciones:** Uso de herramientas avanzadas de procesamiento de lenguaje natural y colaboración estrecha con el líder de negocio para entender las necesidades de datos.
+
+### Reuniones Realizadas
+
+- **Reunión de lanzamiento:** Establecimos la visión del proyecto, definimos roles y trazamos un plan inicial.
+- **Reunión de ideación:** Discutimos las primeras exploraciones de los datos y definimos la dirección estratégica del proyecto.
+- **Reuniones de seguimiento:** Monitoreamos el progreso, discutimos desafíos y ajustamos el enfoque según sea necesario.
+- **Reunión de finalización:** Evaluamos el trabajo realizado, consolidamos la documentación y definimos los pasos a seguir.
+
+### Distribución de Puntos
+
+Dada la contribución y el compromiso de cada integrante, la distribución de los 100 puntos es:
+- David Santiago Ortiz Almanza: 33.3 puntos.
+- David Santiago Vargas Prada: 33.3 puntos.
+- Juan Esteban Cuellar Argotty: 33.3 puntos.
+
+### Puntos a Mejorar
+
+Para futuras entregas, consideramos esencial fortalecer la comunicación interdisciplinaria, establecer revisiones técnicas más frecuentes y explorar nuevas fuentes de datos para enriquecer el modelo.
 
