@@ -139,16 +139,19 @@ A continuación, mostraremos los resultados de los cuatro modelos seleccionados 
 | **Algorithm** | **Representation** | **F1 Score (Validation Set K-Fold C=5)** | **F1 Score (Test Set)** | **Difference Validation-Test** |
 |---------------|--------------------|------------------------------------------|-------------------------|-------------------------------|
 | Logistic Regression | BoW | 98,45% | 98,33% | -0,12% |
-| Logistic Regression | TF-IDF | **98,74%** | 97,99% | -0,75% |
-| Random Forest Tree | BoW | **98,70%** | 97,84% | -0,86% |
+| Logistic Regression | TF-IDF | 98,74% | 97,99% | -0,75% |
+| Random Forest Tree | BoW | 98,70% | 97,84% | -0,86% |
 | Random Forest Tree | TF-IDF | 98,41% | **99,17%** | 0,76% |
-| C-Support Vector Classification | BoW | 98,41% | **98,50%** | 0,09% |
-| C-Support Vector Classification | TF-IDF | **98,74%** | **98,33%** | -0,41% |
+| C-Support Vector Classification | BoW | 98,41% | 98,50% | 0,09% |
+| C-Support Vector Classification | TF-IDF | 98,74% | 98,33% | -0,41% |
 | Multinomial Naive Bayes | BoW | 98,54% | 98,00% | -0,54% |
 | Multinomial Naive Bayes | TF-IDF | 98,54% | 97,67% | -0,87% |
 
-En la tabla, se muestran los f1-scores alcanzados en las distintas combinaciones de modelos y representaciones, evaluados bajo dos escenarios distintos. Primero, se llevó a cabo la evaluación en el conjunto de datos de entrenamiento, y posteriormente en el conjunto de datos de prueba. Esto nos permitió analizar cómo reaccionan los diferentes algoritmos frente a datos desconocidos. A partir de esta evaluación, pudimos identificar que el modelo de C-Support Vector Classification, al emplear la representación TF-IDF, destacó consistentemente en ambos escenarios. Por lo tanto, hemos decidido seleccionar este modelo para la clasificación de los datos no etiquetados.
+En la tabla se presentan los F1-scores obtenidos para diversas combinaciones de algoritmos y representaciones vectoriales, evaluados en dos conjuntos distintos: entrenamiento y prueba. La finalidad de este proceso dual de evaluación fue determinar la capacidad de generalización de cada modelo frente a instancias no observadas previamente. A través de este análisis, se determinó que el algoritmo Random Forest Tree, utilizando la representación TF-IDF, logró el F1-score más elevado en el conjunto de prueba, evidenciando su superioridad en términos de adaptabilidad a datos desconocidos. En función de estos resultados, seleccionamos el Random Forest Tree con representación TF-IDF para la clasificación subsiguiente de datos no etiquetados.
 
+Podemos observar [la creación del pipeline](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/models/pipeline_generation.py) del modelo elegido, junto al [uso de este pipeline](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/models/predict_unlabeled_data.py) para predecir los datos sin etiquetas, el resultado es:
+
+* [SinEtiquetatest_cat_6716_clasificado.csv](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/data/predicted/SinEtiquetatest_cat_6716_clasificado.csv)
 
 ### Experimentaciones que no se incluyeron en el notebook final
 
@@ -164,7 +167,7 @@ Además de las técnicas y modelos previamente mencionados, se exploraron otras 
 
 Es importante destacar que la elección de las representaciones y modelos finales se basó en una combinación de precisión, eficiencia y simplicidad. Aunque algunas de las técnicas y modelos mencionados anteriormente son avanzados y sofisticados, la decisión de no incluirlos en el notebook final se tomó después de una evaluación cuidadosa, priorizando aquellos que ofrecían el mejor equilibrio entre rendimiento y practicidad para el proyecto en cuestión.
 
-## Resultados
+## Análisis de resultados
 
 Los resultados de nuestro proyecto han evidenciado el potencial del modelo de C-Support Vector Classification con la representación TF-IDF para clasificar de manera eficiente textos según los Objetivos de Desarrollo Sostenible (ODS) relevantes. Esta eficiencia se refleja en el f1-score, que combina precisión y exhaustividad, y es esencial para garantizar una clasificación precisa de los textos.
 
