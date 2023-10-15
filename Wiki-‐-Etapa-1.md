@@ -147,15 +147,27 @@ A continuación, mostraremos los resultados de los cuatro modelos seleccionados 
 | Multinomial Naive Bayes | BoW | 98,54% | 98,00% | -0,54% |
 | Multinomial Naive Bayes | TF-IDF | 98,54% | 97,67% | -0,87% |
 
-En la tabla se presentan los F1-scores obtenidos para diversas combinaciones de algoritmos y representaciones vectoriales, evaluados en dos conjuntos distintos: entrenamiento y prueba. La finalidad de este proceso dual de evaluación fue determinar la capacidad de generalización de cada modelo frente a instancias no observadas previamente. A través de este análisis, se determinó que el algoritmo Random Forest Tree, utilizando la representación TF-IDF, logró el F1-score más elevado en el conjunto de prueba, evidenciando su superioridad en términos de adaptabilidad a datos desconocidos. En función de estos resultados, seleccionamos el Random Forest Tree con representación TF-IDF para la clasificación subsiguiente de datos no etiquetados.
+En la tabla se presentan los F1-scores obtenidos para diversas combinaciones de algoritmos y representaciones vectoriales, evaluados en dos conjuntos distintos: entrenamiento y prueba. La finalidad de este proceso dual de evaluación fue determinar la capacidad de generalización de cada modelo frente a instancias no observadas previamente.
+
+A través de este análisis, se determinó que el algoritmo Random Forest Tree, utilizando la representación TF-IDF, logró el F1-score más elevado en el conjunto de prueba, evidenciando su superioridad en términos de adaptabilidad a datos desconocidos. En función de estos resultados, seleccionamos el Random Forest Tree con representación TF-IDF para la clasificación subsiguiente de datos no etiquetados. A continuación, se presenta con mayor detalle los resultados cuantitativos y cualitativos de este modelo.
+
+Desempeño conjunto train (Validación Cruzada):
+
+![Desempeño conjunto train](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/a84c5900-2a78-437f-88a2-b952e614730d.png)
+
+Desempeño conjunto test:
+
+![Matriz de confusión](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/confu.png)
+
+Las 5 palabras más importantes para la clasificación según el modelo Random Forest Tree TF-IDF:
+
+![](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/descarga%20(4).png)
+
 
 Podemos observar [la creación del pipeline](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/models/pipeline_generation.py) del modelo elegido, junto al [uso de este pipeline](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/models/predict_unlabeled_data.py) para predecir los datos sin etiquetas, el resultado es:
 
 * [SinEtiquetatest_cat_6716_clasificado.csv](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/data/predicted/SinEtiquetatest_cat_6716_clasificado.csv)
 
-Obteniendo la siguiente matriz de confusión:
-
-![Matriz de confusión](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/confu.png)
 
 Finalmente podemos observar un [notebook final](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/notebooks/3.0-Final-notebook.ipynb) que tiene todo el proceso paso a paso.
 
