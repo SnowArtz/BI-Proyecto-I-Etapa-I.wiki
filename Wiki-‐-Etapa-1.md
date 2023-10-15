@@ -128,7 +128,9 @@ Para cada una las representaciones planteadas, para los siguientes modelos lleva
 
 A lo largo del proceso de modelado y evaluación, garantizamos que nuestras decisiones fueran impulsadas por los datos y orientadas a lograr el máximo rendimiento posible para nuestros modelos. Se eligió el F1 score, una media armónica de precisión y sensibilidad, como nuestra métrica de evaluación principal debido a su eficacia en la medición de la precisión de los modelos de clasificación, especialmente en situaciones donde pueden existir desequilibrios de clases.
 
-## Resultados de Modelado
+* En este [archivo](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/models/model_grid_search.py) se observa como se obtuvieron los mejores hiperparámetros para cada uno de los modelos.
+* En este [archivo](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/models/best_model_prediction.py) se llevó a cabo la evaluación de los modelos con sus mejores hiperparámetros sobre el conjunto de datos test.
+* En este [archivo](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/models/best_model_validation.py) se llevó a cabo la evaluación de los modelos con sus mejores hiperparámetros mediante validación cruzada (K=5).
 
 A continuación, mostraremos los resultados de los cuatro modelos seleccionados y su desempeño utilizando las dos representaciones de texto (TF-IDF y BoW) que demostraron ser más efectivas, basándonos en los f1-scores registrados.
 
