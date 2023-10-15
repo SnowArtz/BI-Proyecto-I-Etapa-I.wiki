@@ -54,7 +54,9 @@ La ultima gráfica importante para el entendimiento de los datos fue la de ident
 
 ![Caracteres extraños](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/o3.png)
 
-Al culminar la preparación de los datos, abordamos distintas correcciones para optimizar la calidad de la información. En primer lugar, sustituimos aquellos caracteres que emergieron por errores de codificación. A continuación, depuramos el texto al eliminar todos los caracteres que no fueran letras, lo que incluye tanto números como símbolos. Acto seguido, homogeneizamos el conjunto de datos al transformar todo el texto a minúsculas. Luego, llevamos a cabo un proceso de lematización para reducir las palabras a su forma base. Finalmente, para facilitar el análisis y evitar inconsistencias, reemplazamos los caracteres con tildes por sus contrapartes sin ellas.
+Al culminar la [preparación de los datos (preprocessing.py)](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/data/preprocessing.py), abordamos distintas correcciones para optimizar la calidad de la información. En primer lugar, sustituimos aquellos caracteres que emergieron por errores de codificación. A continuación, depuramos el texto al eliminar todos los caracteres que no fueran letras, lo que incluye tanto números como símbolos. Acto seguido, homogeneizamos el conjunto de datos al transformar todo el texto a minúsculas. Luego, llevamos a cabo un proceso de lematización para reducir las palabras a su forma base. Finalmente, para facilitar el análisis y evitar inconsistencias, reemplazamos los caracteres con tildes por sus contrapartes sin ellas.
+
+Los archivos preprocesados quedan guardados en su respectiva [carpeta](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/tree/master/data/processed).
 
 ## Entendimiento de los datos post-preprocesamiento
 
@@ -146,4 +148,47 @@ A continuación, mostraremos los resultados de los cuatro modelos seleccionados 
 | Multinomial Naive Bayes | TF-IDF | 98,54% | 97,67% | -0,87% |
 
 En la tabla, se muestran los f1-scores alcanzados en las distintas combinaciones de modelos y representaciones, evaluados bajo dos escenarios distintos. Primero, se llevó a cabo la evaluación en el conjunto de datos de entrenamiento, y posteriormente en el conjunto de datos de prueba. Esto nos permitió analizar cómo reaccionan los diferentes algoritmos frente a datos desconocidos. A partir de esta evaluación, pudimos identificar que el modelo de C-Support Vector Classification, al emplear la representación TF-IDF, destacó consistentemente en ambos escenarios. Por lo tanto, hemos decidido seleccionar este modelo para la clasificación de los datos no etiquetados.
+
+
+### Experimentaciones que no se incluyeron en el notebook final
+
+Además de las técnicas y modelos previamente mencionados, se exploraron otras representaciones y modelos en las etapas iniciales del proyecto. Aunque estos enfoques no se incluyeron en el notebook final debido a diversas razones, como la eficiencia, la precisión o la complejidad, es esencial mencionarlos para proporcionar una visión completa de todo el proceso de experimentación:
+
+**Representaciones Textuales Adicionales:**
+- GPT-2 word embeddings: Se experimentó con la representación generada por el modelo GPT-2, conocido por su capacidad para generar texto coherente y contextual. Aunque es poderoso, su implementación puede ser más compleja y no siempre garantiza mejoras significativas para todas las tareas.
+- Hashing: La técnica de hashing se probó como una alternativa para convertir el texto en una representación numérica. Aunque es eficiente en términos de memoria, puede no ser tan preciso como otras representaciones debido a posibles colisiones de hashing.
+- PCA (Análisis de Componentes Principales): Se utilizó PCA para reducir la dimensionalidad de las representaciones textuales y conservar la mayor cantidad de información posible en un espacio de características reducido. Aunque puede ser útil para visualizar datos y reducir el tiempo de cálculo, en algunos casos, la reducción de dimensionalidad puede llevar a una pérdida de información crítica.
+
+**Modelos Adicionales:**
+- Red Neuronal preentrenada VERT: Se experimentó con una red neuronal preentrenada específicamente para la clasificación de textos, denominada VERT. Aunque estos modelos preentrenados pueden ser muy potentes, su implementación y ajuste requieren una gran cantidad de recursos y tiempo. Además, es crucial tener un conjunto de datos adecuado para afinarlos correctamente.
+
+Es importante destacar que la elección de las representaciones y modelos finales se basó en una combinación de precisión, eficiencia y simplicidad. Aunque algunas de las técnicas y modelos mencionados anteriormente son avanzados y sofisticados, la decisión de no incluirlos en el notebook final se tomó después de una evaluación cuidadosa, priorizando aquellos que ofrecían el mejor equilibrio entre rendimiento y practicidad para el proyecto en cuestión.
+
+## Resultados
+
+Los resultados de nuestro proyecto han evidenciado el potencial del modelo de C-Support Vector Classification con la representación TF-IDF para clasificar de manera eficiente textos según los Objetivos de Desarrollo Sostenible (ODS) relevantes. Esta eficiencia se refleja en el f1-score, que combina precisión y exhaustividad, y es esencial para garantizar una clasificación precisa de los textos.
+
+Para UNFPA, esta herramienta es una oportunidad significativa para mejorar la eficiencia en la interpretación y análisis de la información textual recolectada a través de diferentes fuentes en procesos de planeación participativa. Recomendamos que UNFPA integre este modelo en sus flujos de trabajo y considere ampliar su uso en otras áreas que se beneficien de la clasificación automática de textos. Además, sería provechoso desarrollar una aplicación intuitiva que facilite aún más la interacción con los resultados del modelo y proporcione a los usuarios un acceso más sencillo a la información.
+
+La verdadera ventaja para UNFPA radica en la capacidad del modelo para destilar grandes volúmenes de texto en categorías ODS claras, permitiendo a la organización concentrarse en estrategias y acciones específicas relacionadas con estos objetivos. Este enfoque basado en datos puede ser una piedra angular en los esfuerzos de UNFPA para promover un desarrollo sostenible más efectivo a nivel territorial.
+
+## Mapa de actores relacionado con un producto de datos creado con el modelo analítico construido
+
+**Organización Beneficiada:** Ministerio de Medio Ambiente y Desarrollo Sostenible
+
+**Descripción:** Esta entidad gubernamental se encarga de la formulación, adopción, dirección y coordinación de las políticas, planes generales, programas y proyectos del sector administrativo del Medio Ambiente y Desarrollo Sostenible. La clasificación automática de textos relacionados con los ODS 6 (Agua limpia y saneamiento), 7 (Energía asequible y no contaminante) y 16 (Paz, justicia e instituciones sólidas) puede ayudarles a monitorear y evaluar las políticas públicas y su impacto social en relación con estos objetivos.
+
+**Mapa de Actores:**
+1. **Rol dentro de la organización:** Directores de Política Ambiental
+   - Tipo de actor: Decisor
+   - Beneficio: Toma de decisiones informadas basadas en la clasificación y análisis de textos relacionados con los ODS.
+   - Riesgo: Tomar decisiones basadas en clasificaciones incorrectas o sesgadas.
+2. **Rol dentro de la organización:** Equipo de Investigación y Análisis
+   - Tipo de actor: Usuario-cliente
+   - Beneficio: Acceso a herramientas automatizadas que facilitan el análisis y clasificación de grandes volúmenes de texto.
+   - Riesgo: Dependencia excesiva en la herramienta sin validación manual.
+3. **Rol dentro de la organización:** Organizaciones No Gubernamentales (ONGs) asociadas
+   - Tipo de actor: Proveedores/Beneficiados
+   - Beneficio: Colaboración en proyectos basados en datos y acceso a insights derivados del modelo.
+   - Riesgo: Interpretación errónea de los datos clasificados que podría afectar sus iniciativas.
 
