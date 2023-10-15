@@ -78,9 +78,9 @@ Finalmente, realizamos una gráfica para observar los bigramas y trigramas mas f
 
 Nos centramos en dos representaciones textuales primordiales:
 
-- Bag of Words (BoW): Esta representación convierte el texto en una matriz donde cada fila representa un documento y cada columna indica la frecuencia de una palabra en dicho documento.
+- Bag of Words [(BoW)](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/features/BOW.py)): Esta representación convierte el texto en una matriz donde cada fila representa un documento y cada columna indica la frecuencia de una palabra en dicho documento.
   
-- TF-IDF (Frecuencia de Término - Frecuencia Inversa de Documento): Esta representación pondera los términos según su importancia en un documento en relación con una colección de documentos.
+- TF-IDF ([(Frecuencia de Término - Frecuencia Inversa de Documento)](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/src/features/TFIDF.py)): Esta representación pondera los términos según su importancia en un documento en relación con una colección de documentos.
 
 La representación de un texto es crucial para transformar información no estructurada en un formato comprensible para algoritmos de machine learning. Los modelos de clasificación, en su mayoría, operan sobre vectores numéricos, por lo que es esencial convertir el texto en vectores que representen adecuadamente su contenido y significado. Esta conversión permite que los modelos puedan discernir y aprender patrones dentro de estos vectores numéricos. Por tanto, una correcta representación textual no solo facilita la comprensión del contenido por parte de los algoritmos, sino que también es determinante para el desempeño y precisión de los modelos de clasificación.
 
