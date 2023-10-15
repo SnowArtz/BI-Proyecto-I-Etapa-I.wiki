@@ -40,6 +40,7 @@ La primer gráfica nos permite ver que los datos están balanceados debido a que
 La siguiente gráfica que utilizamos fue con el fin de entender cuales eran las palabras más fuertes presentes en los textos, lo cual nos permitió observar que todas eran conectores que no aportaban y no decían nada del significado de los textos por lo que se decidieron eliminar estas palabras (stop words).
 
 ![Palabras más fuertes](reports/figures/o2.png)
+![](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/o1.png)
 
 Después usamos una gráfica para ver cuales eran las palabras mas largas lo que nos permitió observar que eran links que no aportaban nada al momento de realizar el modelamiento por lo que decidimos eliminarlos.
 
