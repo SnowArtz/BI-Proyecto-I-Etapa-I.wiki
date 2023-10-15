@@ -182,7 +182,7 @@ Además de las técnicas y modelos previamente mencionados, se exploraron otras 
 - PCA (Análisis de Componentes Principales): Se utilizó PCA para reducir la dimensionalidad de las representaciones textuales y conservar la mayor cantidad de información posible en un espacio de características reducido. Aunque puede ser útil para visualizar datos y reducir el tiempo de cálculo, en algunos casos, la reducción de dimensionalidad puede llevar a una pérdida de información crítica.
 
 **Modelos Adicionales:**
-- Red Neuronal preentrenada VERT: Se experimentó con una red neuronal preentrenada específicamente para la clasificación de textos, denominada VERT. Aunque estos modelos preentrenados pueden ser muy potentes, su implementación y ajuste requieren una gran cantidad de recursos y tiempo. Además, es crucial tener un conjunto de datos adecuado para afinarlos correctamente.
+- Red Neuronal preentrenada BERT: Se experimentó con una red neuronal preentrenada específicamente para la clasificación de textos, denominada BERT. Aunque estos modelos preentrenados pueden ser muy potentes, su implementación y ajuste requieren una gran cantidad de recursos y tiempo. Además, es crucial tener un conjunto de datos adecuado para afinarlos correctamente.
 
 Es importante destacar que la elección de las representaciones y modelos finales se basó en una combinación de precisión, eficiencia y simplicidad. Aunque algunas de las técnicas y modelos mencionados anteriormente son avanzados y sofisticados, la decisión de no incluirlos en el notebook final se tomó después de una evaluación cuidadosa, priorizando aquellos que ofrecían el mejor equilibrio entre rendimiento y practicidad para el proyecto en cuestión.
 
