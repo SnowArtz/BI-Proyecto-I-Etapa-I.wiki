@@ -84,3 +84,64 @@ Nos centramos en dos representaciones textuales primordiales:
 
 La representación de un texto es crucial para transformar información no estructurada en un formato comprensible para algoritmos de machine learning. Los modelos de clasificación, en su mayoría, operan sobre vectores numéricos, por lo que es esencial convertir el texto en vectores que representen adecuadamente su contenido y significado. Esta conversión permite que los modelos puedan discernir y aprender patrones dentro de estos vectores numéricos. Por tanto, una correcta representación textual no solo facilita la comprensión del contenido por parte de los algoritmos, sino que también es determinante para el desempeño y precisión de los modelos de clasificación.
 
+
+# Modelado y evaluación
+
+En el proceso de modelado y evaluación, empleamos diversas técnicas y algoritmos de aprendizaje automático con el objetivo de obtener los mejores resultados posibles. A continuación, se presenta un desglose detallado de nuestro enfoque:
+
+**Algoritmos de aprendizaje:**
+
+Para cada una las representaciones planteadas, para los siguientes modelos llevamos a cabo una búsqueda exhaustiva de hiperparámetros mediante la técnica de grid search y validación cruzada de 5 pliegues.
+
+1. **Clasificador Naive Bayes:**
+    - Es un clasificador basado en el teorema de Bayes con suposición de independencia entre características.
+    - Elegimos este algoritmo por su rapidez y eficiencia en problemas de alta dimensión.
+    - Utilizamos el modelo MultinomialNB de la biblioteca sklearn.
+    - Se realizó una búsqueda en malla para optimizar hiperparámetros como alpha (parámetro de suavizado), fit\_prior, class\_prior, entre otros.
+    - Se seleccionó el F1 score, con un promedio ponderado, como métrica de evaluación.
+    - Tras ajustar el modelo con los datos, se presentaron los resultados de validación cruzada para cada combinación de hiperparámetros, destacando los hiperparámetros óptimos y su F1 score correspondiente.
+    - Finalmente, después de elegir los hiperparametros se procedió a probar el mejor modelo encontrando en el conjunto test para evaluar el modelo con datos no etiquetados.
+
+2. **Regresión Logística:**
+    - Se utiliza para la clasificación binaria o multiclase, proporcionando probabilidades asociadas a cada clase.
+    - Su elección es ideal para problemas que requieren interpretabilidad y una frontera de decisión lineal.
+    - Empleamos el modelo LogisticRegression de la biblioteca sklearn.
+    - Se llevó a cabo una búsqueda en malla para encontrar los hiperparámetros ideales como C, class\_weight, multi\_class, penalty, y solver.
+    - Se realizó una validación cruzada de 5 pliegues para cada representación y conjunto de hiperparámetros, presentando el F1 score promedio y los resultados de cada pliegue.
+    - Al final, tras seleccionar los hiperparámetros, se evaluó el modelo óptimo usando el conjunto de datos de prueba con información no etiquetada.
+
+3. **Random Forest:**
+    - Es un algoritmo de ensemble que combina múltiples árboles de decisión para obtener predicciones precisas.
+    - Es una excelente opción debido a su robustez, capacidad para manejar overfitting y para determinar la importancia de las características, y por eso fue escogido.
+    - Se utilizó el modelo RandomForestClassifier de sklearn.
+    - Se efectuó una búsqueda en malla para optimizar hiperparámetros tales como el número de árboles, profundidad máxima, mínimas muestras para dividir, entre otros.
+    - El rendimiento se evaluó utilizando el F1 score.
+    - Después de determinar los hiperparámetros adecuados, pusimos a prueba el modelo más efectivo con el conjunto de datos no etiquetados.
+
+4. **Máquina de Soporte Vectorial (SVM):**
+    - SVM busca el hiperplano óptimo para separar las clases en un espacio de alta dimensión.
+    - Se escoge por su capacidad de manejar espacios complejos y por su alta precisión en escenarios donde las clases están bien diferenciadas.
+    - Empleamos el modelo SVC de sklearn.
+    - Se realizó una búsqueda en malla para determinar los mejores hiperparámetros como C, kernel, degree y gamma.
+    - La eficacia del modelo se evaluó mediante el F1 score.
+    - Una vez escogidos los hiperparámetros, se llevó a cabo una prueba con el modelo más prometedor en el conjunto de datos de prueba que contenía datos sin etiquetar.
+
+A lo largo del proceso de modelado y evaluación, garantizamos que nuestras decisiones fueran impulsadas por los datos y orientadas a lograr el máximo rendimiento posible para nuestros modelos. Se eligió el F1 score, una media armónica de precisión y sensibilidad, como nuestra métrica de evaluación principal debido a su eficacia en la medición de la precisión de los modelos de clasificación, especialmente en situaciones donde pueden existir desequilibrios de clases.
+
+## Resultados de Modelado
+
+A continuación, mostraremos los resultados de los cuatro modelos seleccionados y su desempeño utilizando las dos representaciones de texto (TF-IDF y BoW) que demostraron ser más efectivas, basándonos en los f1-scores registrados.
+
+| **Algorithm** | **Representation** | **F1 Score (Validation Set K-Fold C=5)** | **F1 Score (Test Set)** | **Difference Validation-Test** |
+|---------------|--------------------|------------------------------------------|-------------------------|-------------------------------|
+| Logistic Regression | BoW | 98,45% | 98,33% | -0,12% |
+| Logistic Regression | TF-IDF | **98,74%** | 97,99% | -0,75% |
+| Random Forest Tree | BoW | **98,70%** | 97,84% | -0,86% |
+| Random Forest Tree | TF-IDF | 98,41% | **99,17%** | 0,76% |
+| C-Support Vector Classification | BoW | 98,41% | **98,50%** | 0,09% |
+| C-Support Vector Classification | TF-IDF | **98,74%** | **98,33%** | -0,41% |
+| Multinomial Naive Bayes | BoW | 98,54% | 98,00% | -0,54% |
+| Multinomial Naive Bayes | TF-IDF | 98,54% | 97,67% | -0,87% |
+
+En la tabla, se muestran los f1-scores alcanzados en las distintas combinaciones de modelos y representaciones, evaluados bajo dos escenarios distintos. Primero, se llevó a cabo la evaluación en el conjunto de datos de entrenamiento, y posteriormente en el conjunto de datos de prueba. Esto nos permitió analizar cómo reaccionan los diferentes algoritmos frente a datos desconocidos. A partir de esta evaluación, pudimos identificar que el modelo de C-Support Vector Classification, al emplear la representación TF-IDF, destacó consistentemente en ambos escenarios. Por lo tanto, hemos decidido seleccionar este modelo para la clasificación de los datos no etiquetados.
+
