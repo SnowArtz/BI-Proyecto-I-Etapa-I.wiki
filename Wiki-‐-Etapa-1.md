@@ -153,6 +153,13 @@ Podemos observar [la creación del pipeline](https://github.com/SnowArtz/BI-Proy
 
 * [SinEtiquetatest_cat_6716_clasificado.csv](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/data/predicted/SinEtiquetatest_cat_6716_clasificado.csv)
 
+Obteniendo la siguiente matriz de confusión:
+
+![Matriz de confusión](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/confu.png)
+
+Finalmente podemos observar un [notebook final](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/notebooks/3.0-Final-notebook.ipynb) que tiene todo el proceso paso a paso.
+
+
 ### Experimentaciones que no se incluyeron en el notebook final
 
 Además de las técnicas y modelos previamente mencionados, se exploraron otras representaciones y modelos en las etapas iniciales del proyecto. Aunque estos enfoques no se incluyeron en el notebook final debido a diversas razones, como la eficiencia, la precisión o la complejidad, es esencial mencionarlos para proporcionar una visión completa de todo el proceso de experimentación:
