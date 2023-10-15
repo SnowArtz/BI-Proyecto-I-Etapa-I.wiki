@@ -35,7 +35,7 @@ Para comprender mejor nuestros datos, hemos recurrido a diversas visualizaciones
 
 La primer gráfica nos permite ver que los datos están balanceados debido a que hay la misma cantidad de textos por cada categoría por lo cual no es necesario realizar ninguna imputación de datos.
 
-![Distribución de textos por categoria](reports/figures/o1.png)
+![Distribución de textos por categoria]BI-Proyecto-I-Etapa-I(BI-Proyecto-I-Etapa-I/reports/figures/o1.png)
 
 La siguiente gráfica que utilizamos fue con el fin de entender cuales eran las palabras más fuertes presentes en los textos, lo cual nos permitió observar que todas eran conectores que no aportaban y no decían nada del significado de los textos por lo que se decidieron eliminar estas palabras (stop words).
 
