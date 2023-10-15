@@ -31,40 +31,46 @@ Nuestro objetivo principal es implementar un modelo de clasificación, utilizand
 
 ## Entendimiento de la calidad de los datos
 
-Para comprender mejor nuestros datos, hemos recurrido a diversas visualizaciones gráficas. Estas representaciones nos permiten evaluar la calidad y características intrínsecas de la información con la que trabajamos.
+Para comprender mejor nuestros datos, hemos recurrido a diversas visualizaciones gráficas. Estas representaciones nos permiten evaluar la calidad y características intrínsecas de la información con la que trabajamos. Los jupyter notebook utilizados para esto se encuentran en: 
+
+* [(EDA-processed-data)](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/notebooks/2.0-EDA-processed-data.ipynb)
+* [(EDA-raw-data)](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/notebooks/1.0-EDA-raw-data.ipynb)
 
 La primer gráfica nos permite ver que los datos están balanceados debido a que hay la misma cantidad de textos por cada categoría por lo cual no es necesario realizar ninguna imputación de datos.
 
-![Distribución de textos por categoria](BI-Proyecto-I-Etapa-I/reports/figures/o1.png)
+![Distribución de textos por categoria](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/o1.png)
 
 La siguiente gráfica que utilizamos fue con el fin de entender cuales eran las palabras más fuertes presentes en los textos, lo cual nos permitió observar que todas eran conectores que no aportaban y no decían nada del significado de los textos por lo que se decidieron eliminar estas palabras (stop words).
 
-![Palabras más fuertes](reports/figures/o2.png)
-![](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/o1.png)
+
+![Palabras más fuertes](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/o2.png)
 
 Después usamos una gráfica para ver cuales eran las palabras mas largas lo que nos permitió observar que eran links que no aportaban nada al momento de realizar el modelamiento por lo que decidimos eliminarlos.
 
-![Palabras más largas](reports/figures/output.png)
+![Palabras más largas](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/output.png)
+
 
 La ultima gráfica importante para el entendimiento de los datos fue la de identificación y conteo de caracteres extraños, la cual nos permitió observar que eran bastante frecuentes por lo que era necesario realizar imputación y normalización de los mismos.
 
-![Caracteres extraños](reports/figures/o3.png)
+![Caracteres extraños](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/o3.png)
 
-... [continúa tu contenido]
+Al culminar la preparación de los datos, abordamos distintas correcciones para optimizar la calidad de la información. En primer lugar, sustituimos aquellos caracteres que emergieron por errores de codificación. A continuación, depuramos el texto al eliminar todos los caracteres que no fueran letras, lo que incluye tanto números como símbolos. Acto seguido, homogeneizamos el conjunto de datos al transformar todo el texto a minúsculas. Luego, llevamos a cabo un proceso de lematización para reducir las palabras a su forma base. Finalmente, para facilitar el análisis y evitar inconsistencias, reemplazamos los caracteres con tildes por sus contrapartes sin ellas.
 
 ## Entendimiento de los datos post-preprocesamiento
 
-... [contenido]
+Para asegurarnos de que el preprocesamiento se llevó a cabo de manera adecuada, generamos diversas gráficas. Estas visualizaciones nos ofrecen una clara perspectiva sobre la estructura y calidad final de los datos por categoría.
 
-![Longitud de textos por categoría](reports/figures/longitudesXcatego.png)
+En primer lugar, utilizamos una gráfica para saber como quedó la longitud de los textos por cada categoría y podemos observar que hay una diferencia notoria en la longitud los textos que pertenecen al ods 16.
 
-... [contenido]
+![Longitud de textos por categoría](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/longitudesXcatego.png)
 
-![Palabras mas fuertes por categoría](reports/figures/bonitas.png)
+Después realizamos una gráfica para observar las palabras mas fuertes por cada categoría y vemos que las palabras de ahora si tienen relación con el tema abordado por cada ods, lo que indica que el preprocesamiento fue adecuado.
 
-... [contenido]
+![Palabras mas fuertes por categoría](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/bonitas.png)
 
-![Bigramas y Trigramas más frecuentes](reports/figures/o4.png)
+Finalmente, realizamos una gráfica para observar los bigramas y trigramas mas frecuentes en los textos después del preprocesamiento de los datos y podemos observar que todos son conjuntos de palabras con sentido y relevantes para determinar el tema tratado en cada texto, lo que termina de confirmar que el preprocesamiento realizado fue correcto.
+
+![Bigramas y Trigramas más frecuentes](https://github.com/SnowArtz/BI-Proyecto-I-Etapa-I/blob/master/reports/figures/o4.png)
 
 ## Procesamiento para el modelado
 
@@ -72,7 +78,9 @@ La ultima gráfica importante para el entendimiento de los datos fue la de ident
 
 Nos centramos en dos representaciones textuales primordiales:
 
-- Bag of Words (BoW): Esta representación...
-- TF-IDF (Frecuencia de Término...
+- Bag of Words (BoW): Esta representación convierte el texto en una matriz donde cada fila representa un documento y cada columna indica la frecuencia de una palabra en dicho documento.
+  
+- TF-IDF (Frecuencia de Término - Frecuencia Inversa de Documento): Esta representación pondera los términos según su importancia en un documento en relación con una colección de documentos.
 
-... [resto de tu contenido]
+La representación de un texto es crucial para transformar información no estructurada en un formato comprensible para algoritmos de machine learning. Los modelos de clasificación, en su mayoría, operan sobre vectores numéricos, por lo que es esencial convertir el texto en vectores que representen adecuadamente su contenido y significado. Esta conversión permite que los modelos puedan discernir y aprender patrones dentro de estos vectores numéricos. Por tanto, una correcta representación textual no solo facilita la comprensión del contenido por parte de los algoritmos, sino que también es determinante para el desempeño y precisión de los modelos de clasificación.
+
